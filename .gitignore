@@ -1,0 +1,18 @@
+# 个人素材与产物：线稿原图、成品图、导出文件都不进版本库
+assets/
+provided-lineart/
+variants/
+options/
+.warm-refs/
+.provided-refs/
+生日贺卡_*.png
+*.dxf
+*.svg
+*.png
+*.jpg
+*.jpeg
+
+# 系统与编辑器
+__pycache__/
+.venv/
+.DS_Store
