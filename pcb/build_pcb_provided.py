@@ -211,6 +211,16 @@ def save_variant(style_key, front, back):
     base.save_dxf(front, "正面.dxf")
     base.save_dxf(back, "背面.dxf")
     base.save_dxf(back_mirror, "背面_底面镜像.dxf")
+    base.save_dxf([base.board_outline()], "板框.dxf", layer="EDGE")
+    gerber = folder / "gerber"
+    gerber.mkdir(parents=True, exist_ok=True)
+    base.ROOT = gerber
+    base.save_gerber(front, "art-F_Silkscreen.gto", "Legend,Top")
+    base.save_gerber(back_mirror, "art-B_Silkscreen.gbo", "Legend,Bot")
+    base.save_gerber_pour("art-F_Cu.gtl", "Copper,L1,Top")
+    base.save_gerber_pour("art-B_Cu.gbl", "Copper,L2,Bot")
+    base.save_gerber_profile("art-Edge_Cuts.gm1")
+    base.ROOT = folder
     preview = Image.new("RGB", (2200, 900), "white")
     draw = ImageDraw.Draw(preview)
     for image, x, title in [
