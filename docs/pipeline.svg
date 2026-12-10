@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 340" width="1240" height="340">
+<rect width="1240" height="340" fill="#FCFCFA"/>
+<defs><g id="art" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 38.8 166.8 L 40.2 161.6 L 41.6 156.6 L 43.0 151.8 L 44.4 147.2 L 45.9 142.8 L 47.5 138.6 L 49.0 134.5 L 50.6 130.7 L 52.3 127.0 L 54.0 123.4 L 55.7 120.0 L 57.4 116.7 L 59.2 113.5 L 61.0 110.4 L 62.8 107.4 L 64.7 104.5 L 66.6 101.7 L 68.6 98.9 L 70.5 96.2 L 72.5 93.5 L 74.6 90.8 L 76.7 88.2 L 78.8 85.6 L 81.0 82.9 L 83.1 80.3 L 85.4 77.6"/>
+<path d="M 85.4 77.6 L 86.7 76.1 L 88.0 74.6 L 89.3 73.1 L 90.6 71.7 L 91.9 70.4 L 93.1 69.1 L 94.4 67.9 L 95.6 66.7 L 96.8 65.6 L 98.0 64.5 L 99.2 63.5 L 100.4 62.5 L 101.6 61.6 L 102.8 60.7 L 103.9 59.9 L 105.1 59.1 L 106.2 58.4 L 107.4 57.8 L 108.5 57.2 L 109.7 56.6 L 110.8 56.1 L 111.9 55.6 L 113.0 55.2 L 114.2 54.9 L 115.3 54.6 L 116.4 54.3"/>
+<path d="M 25.2 175.6 L 30.7 177.6 L 36.3 179.1 L 41.8 179.8 L 47.3 179.6 L 52.8 178.4 L 58.3 176.6 L 63.9 174.5 L 69.4 172.7 L 74.9 171.6 L 80.4 171.3 L 86.0 172.1 L 91.5 173.6 L 97.0 175.6 L 102.5 177.6 L 108.0 179.1 L 113.6 179.8 L 119.1 179.6 L 124.6 178.4 L 130.1 176.6 L 135.7 174.5 L 141.2 172.7 L 146.7 171.6 L 152.2 171.3 L 157.7 172.1 L 163.3 173.6 L 168.8 175.6"/>
+<circle cx="130.4" cy="52.4" r="9.3"/>
+<circle cx="123.4" cy="64.5" r="9.3"/>
+<circle cx="109.4" cy="64.5" r="9.3"/>
+<circle cx="102.4" cy="52.4" r="9.3"/>
+<circle cx="109.4" cy="40.3" r="9.3"/>
+<circle cx="123.4" cy="40.3" r="9.3"/>
+<circle cx="116.4" cy="52.4" r="5.4"/>
+<polygon points="161.0,78.6 164.8,87.9 174.9,88.6 167.1,95.1 169.6,104.9 161.0,99.5 152.5,104.9 154.9,95.1 147.2,88.6 157.3,87.9"/>
+</g></defs>
+<rect x="18" y="18" width="250" height="250" rx="14" fill="#FFFFFF" stroke="#E3E3DF" stroke-width="1.6"/>
+<g transform="translate(46 46)" stroke="#232323" stroke-width="2.00" opacity="1.00"><use xlink:href="#art"/></g>
+<rect x="328" y="18" width="250" height="250" rx="14" fill="#FFFFFF" stroke="#E3E3DF" stroke-width="1.6"/>
+<rect x="356.0" y="46.0" width="194" height="194" rx="10" fill="none" stroke="#B5B5B0" stroke-width="1.4" stroke-dasharray="7 6"/>
+<g transform="translate(356 46)" stroke="#232323" stroke-width="5.20" opacity="1.00"><use xlink:href="#art"/></g>
+<rect x="638" y="18" width="250" height="250" rx="14" fill="#FFFFFF" stroke="#E3E3DF" stroke-width="1.6"/>
+<g transform="translate(666 46)" stroke="#232323" stroke-width="11.00" opacity="1.00"><use xlink:href="#art"/></g>
+<g transform="translate(666 46)" stroke="#FFFFFF" stroke-width="5.80" opacity="1.00"><use xlink:href="#art"/></g>
+<rect x="948" y="18" width="250" height="250" rx="14" fill="#1C1C1C" stroke="#1C1C1C" stroke-width="1.6"/>
+<rect x="974.0" y="44.0" width="198" height="198" rx="9" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+<g transform="translate(976 46)" stroke="#FFFFFF" stroke-width="2.40" opacity="1.00"><use xlink:href="#art"/></g>
+<circle cx="960.0" cy="30.0" r="2.4" fill="#FFFFFF" opacity="0.45"/>
+<circle cx="1186.0" cy="30.0" r="2.4" fill="#FFFFFF" opacity="0.45"/>
+<circle cx="960.0" cy="256.0" r="2.4" fill="#FFFFFF" opacity="0.45"/>
+<circle cx="1186.0" cy="256.0" r="2.4" fill="#FFFFFF" opacity="0.45"/>
+<line x1="280" y1="143" x2="305" y2="143" stroke="#B5B5B0" stroke-width="1.8"/>
+<polygon points="316,143 304,138 304,148" fill="#B5B5B0"/>
+<line x1="590" y1="143" x2="615" y2="143" stroke="#B5B5B0" stroke-width="1.8"/>
+<polygon points="626,143 614,138 614,148" fill="#B5B5B0"/>
+<line x1="900" y1="143" x2="925" y2="143" stroke="#B5B5B0" stroke-width="1.8"/>
+<polygon points="936,143 924,138 924,148" fill="#B5B5B0"/>
+<text x="143.0" y="298" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#4B4B47">① 提线 · 1-bit 线稿</text>
+<text x="143.0" y="318" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#4B4B47" opacity="0.72">彩色稿 → 纯黑白</text>
+<text x="453.0" y="298" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#4B4B47">② 排版 · 线宽 0.2 mm</text>
+<text x="453.0" y="318" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#4B4B47" opacity="0.72">缩放、居中、加粗</text>
+<text x="763.0" y="298" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#4B4B47">③ 提轮廓 · 丝印填充</text>
+<text x="763.0" y="318" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#4B4B47" opacity="0.72">闭合环，奇偶填挖</text>
+<text x="1073.0" y="298" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#4B4B47">④ 成板 · 双面丝印</text>
+<text x="1073.0" y="318" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#4B4B47" opacity="0.72">100 × 70 mm / 2 层</text>
+</svg>

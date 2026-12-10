@@ -2,6 +2,8 @@
 
 把一张普通的角色线稿，变成能直接下单打样的 100 × 70 mm 双面 PCB 艺术板：正面两个角色、背面一个角色，背面按底面丝印做左右镜像。整体不带电路，画面全部由丝印油墨承担。
 
+![从线稿到成板](docs/pipeline.svg)
+
 两条出图路径都已跑通：
 
 - **脚本直出 Gerber**：`pcb/build_pcb_provided.py`，不装 EDA 也能出文件，适合直接上传下单
@@ -51,6 +53,7 @@ docs/process.md                 流程与参数
 docs/principle.md               原理与工艺约束
 docs/prompts.md                 六段提示词模板
 docs/ordering.md                打板下单规格：层对照、参数、验收数值
+docs/pipeline.svg               首屏流程示意图（纯矢量，无素材）
 ```
 
 ## 运行
