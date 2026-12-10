@@ -28,12 +28,18 @@
 
 > 手头的素材是彩色插画时，先用提示词第 3 段批量线稿化成白底黑线，再进上面的五步。
 
+> 已经有 1-bit 线稿、想直接生成嘉立创EDA **原生工程**（可用 EDA 专用券）：走 [pcb/eda/README.md](pcb/eda/README.md)，三个脚本把双面丝印 + 板框 + 铺铜一次性写完。
+
 ## 目录
 
 ```text
 pcb/build_pcb_art.py            公共库：轮廓渲染、PNG/SVG/DXF/Gerber 导出、底面镜像
 pcb/build_pcb_provided.py       三版入口：提线 → 排版 → 矢量化 → 导出
 pcb/test_build_pcb_provided.py  回归测试（未放素材时自动跳过）
+pcb/eda/README.md               用 EDA 官方 CLI 直接写原生工程
+pcb/eda/write_silk_fill.py      线稿 PNG → 丝印填充脚本
+pcb/eda/write_outline_copper.py 板框 + 双面铺铜脚本
+pcb/eda/dump_gerber.js          EDA 侧导出 Gerber
 docs/process.md                 流程与参数
 docs/principle.md               原理与工艺约束
 docs/prompts.md                 六段提示词模板
@@ -64,7 +70,7 @@ python build_pcb_provided.py
 
 ## 打板（嘉立创）
 
-脚本直接出 Gerber，不用先进 EDA：把 `provided-lineart/versions/<版本>/gerber/` 里 5 个文件打成一个 zip，丢进嘉立创下单助手，系统读出来的尺寸就是 100 × 70。
+最简单的一条路是不进 EDA：脚本直接出 Gerber，把 `provided-lineart/versions/<版本>/gerber/` 里 5 个文件打成一个 zip，丢进嘉立创下单助手，系统读出来的尺寸就是 100 × 70。
 
 | 文件 | 层 | 内容 |
 | --- | --- | --- |
@@ -75,7 +81,7 @@ python build_pcb_provided.py
 
 下单参数、为什么故意不给阻焊层、以及本机实测的验收数值都在 [docs/ordering.md](docs/ordering.md)。
 
-要改图再进 EDA：新建 2 层板，导入 `板框.dxf`（`EDGE` 层）当板框，正/背线稿分别导入 `正面.dxf`、`背面_底面镜像.dxf`（`SILKSCREEN` 层）放到对应丝印层。
+要改图、或者想用 EDA 专用券：用 [pcb/eda](pcb/eda/README.md) 里的脚本把线稿直接写成 EDA 原生工程（双面丝印填充 + 板框 + 铺铜），跑一次 DRC，再在 EDA 里一键下单。这条路不靠手画，也不用导入 DXF。
 
 ## 三版风格
 
