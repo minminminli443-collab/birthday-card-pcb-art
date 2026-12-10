@@ -1,8 +1,8 @@
-# 生日贺卡 PCB 艺术板 · 流程 / 原理 / 提示词
+# 生日贺卡 PCB 艺术板 · 流程 / 原理 / 提示词 / 代码
 
 把一张普通的角色线稿，变成可以直接下单打样的 100 × 70 mm 双面 PCB 艺术板：正面两个角色、背面一个角色，背面按底面丝印做左右镜像。
 
-本仓库只记录**方法、流程、原理和提示词**，不含任何角色线稿、成品图或工程文件。素材的著作权属于原作者/版权方，做成实物或公开成品图前请自行确认授权。
+仓库里有**可运行的生成脚本**和**方法文档**，但不含任何角色线稿与成品图——素材请自备，版权归原作者/版权方。
 
 ## 成品规格
 
@@ -26,6 +26,39 @@
 - 为什么这么做：[docs/principle.md](docs/principle.md)
 - 可复用提示词：[docs/prompts.md](docs/prompts.md)
 
+## 目录
+
+```text
+pcb/build_pcb_art.py            公共库：轮廓渲染、PNG/SVG/DXF 导出、底面镜像、装饰图形
+pcb/build_pcb_provided.py       三版入口：提线 → 排版 → 矢量化 → 导出
+pcb/test_build_pcb_provided.py  回归测试（未放素材时自动跳过）
+docs/process.md                 流程与参数
+docs/principle.md               原理与工艺约束
+docs/prompts.md                 五段提示词模板
+```
+
+## 运行
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+把自己的线稿按下面的文件名放进 `assets/lineart/`（脚本按名字索引，换素材就改 `STYLES` 里的映射）：
+
+```text
+left_1.jpeg    left_2.jpeg    left_3.jpeg      正面左角色（三版各用一张）
+right_1.jpeg   right_2.jpeg                    正面右角色
+back_cat.jpeg  back_snow.jpeg back_game.jpeg   背面角色
+```
+
+```bash
+cd pcb
+python -m unittest -v test_build_pcb_provided.py
+python build_pcb_provided.py
+```
+
+产物写到 `provided-lineart/versions/` 下的 `01_灵动精线`、`02_稳健粗线`、`03_浓线游戏`，每个目录 13 个文件：正/背/背镜像各一套 DXF + SVG + 白底 PNG + 透明 PNG，外加一张预览。`assets/`、`provided-lineart/`、`*.png` 都在 `.gitignore` 里，避免误传素材。
+
 ## 三版风格
 
 | 风格 | 线宽 | 简化容差 | 特点 |
@@ -34,10 +67,6 @@
 | 02 稳健粗线 | 0.30 mm | 0.08 mm | 抗断耐刮，打样最稳 |
 | 03 浓线游戏 | 0.30 mm | 0.08 mm | 同线宽，靠版面放大压住画面 |
 
-## 使用这套流程
+## 素材与授权
 
-1. 按 [docs/prompts.md](docs/prompts.md) 的第 1、2 段提示词选图并压成单色线稿；
-2. 按 [docs/process.md](docs/process.md) 的阈值与框参数做提线、排版、矢量化；
-3. 用 [docs/prompts.md](docs/prompts.md) 第 4 段让 AI 把流程固化成脚本，第 5 段做交付前验收。
-
-线稿、成品图、实验版本一律不进版本库，`.gitignore` 里已经预留了忽略规则。
+脚本只处理你放进去的图。角色线稿的著作权属于原作者/版权方，本仓库不含任何原始素材。做成实物或公开成品图之前，请先确认素材授权范围。
