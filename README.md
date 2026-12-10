@@ -52,20 +52,39 @@ cd examples/sample-board && python make_sample.py
 
 ## 目录
 
+仓库里只有代码、文档和示例板，clone 下来就能跑：
+
 ```text
-pcb/build_pcb_art.py            公共库：轮廓渲染、PNG/SVG/DXF/Gerber 导出、底面镜像
-pcb/build_pcb_provided.py       三版入口：提线 → 排版 → 矢量化 → 导出
-pcb/test_build_pcb_provided.py  回归测试（未放素材时自动跳过）
-pcb/eda/README.md               用 EDA 官方 CLI 直接写原生工程
-pcb/eda/write_silk_fill.py      线稿 PNG → 丝印填充脚本
-pcb/eda/write_outline_copper.py 板框 + 双面铺铜脚本
-pcb/eda/dump_gerber.js          EDA 侧导出 Gerber
-examples/sample-board/          一块能直接下单的花枝示例板（自绘图形，无素材）
-docs/process.md                 流程与参数
-docs/principle.md               原理与工艺约束
-docs/prompts.md                 六段提示词模板
-docs/ordering.md                打板下单规格：层对照、参数、验收数值
-docs/pipeline.svg               首屏流程示意图（纯矢量，无素材）
+birthday-card-pcb-art/
+├── requirements.txt                  pillow / opencv-python / numpy
+├── docs/                             方法与参数
+│   ├── process.md                    流程与参数：提线 → 排版 → 矢量 → 导出 → 镜像
+│   ├── principle.md                  原理与工艺约束：线宽下限、墨量区间、为什么必须镜像
+│   ├── prompts.md                    六段可复用提示词（选图 / 出线稿 / 批量线稿化 / 排版 / 写脚本 / 验收）
+│   ├── ordering.md                   打板下单规格：三条路径、层对照、参数、验收数值
+│   └── pipeline.svg                  首屏流程示意图（纯矢量，无素材）
+├── pcb/                              出图链路
+│   ├── build_pcb_art.py              公共库：轮廓渲染、PNG/SVG/DXF/Gerber 导出、底面镜像
+│   ├── build_pcb_provided.py         三版入口：提线 → 排版 → 矢量化 → 导出
+│   ├── test_build_pcb_provided.py    回归测试（未放素材时自动跳过）
+│   └── eda/                          不导 DXF，用 EDA 官方 CLI 直接写原生工程
+│       ├── README.md                 CLI 用法、图层 ID、关键接口、五个坑
+│       ├── write_silk_fill.py        线稿 PNG → 顶层/底层丝印填充脚本
+│       ├── write_outline_copper.py   板框（100×70 / R2.0）+ 双面铺铜脚本
+│       └── dump_gerber.js            EDA 侧导出 Gerber，base64 返回
+└── examples/
+    └── sample-board/                 花枝示例板：自绘图形，无第三方素材
+        ├── README.md                 示例板说明与实测墨量
+        └── make_sample.py            一条命令出 1-bit 排版图 + 5 个 Gerber
+```
+
+素材和产物不进仓库，`.gitignore` 已覆盖，跑起来才会生成：
+
+```text
+assets/lineart/                     你放进去的线稿，按 left_1.jpeg / right_1.jpeg / back_cat.jpeg 等命名
+provided-lineart/versions/          脚本产物：01_灵动精线 / 02_稳健粗线 / 03_浓线游戏，各 14 个文件 + gerber/
+examples/sample-board/gerber/       示例板产物：正/背丝印、正/背铜、外形，共 5 个
+*.png                               预览图与 1-bit 位图，随跑随生成
 ```
 
 ## 运行
