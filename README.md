@@ -26,6 +26,8 @@
 - 为什么这么做：[docs/principle.md](docs/principle.md)
 - 可复用提示词：[docs/prompts.md](docs/prompts.md)
 
+> 手头的素材是彩色插画时，先用提示词第 3 段批量线稿化成白底黑线，再进上面的五步。
+
 ## 目录
 
 ```text
@@ -34,7 +36,7 @@ pcb/build_pcb_provided.py       三版入口：提线 → 排版 → 矢量化 �
 pcb/test_build_pcb_provided.py  回归测试（未放素材时自动跳过）
 docs/process.md                 流程与参数
 docs/principle.md               原理与工艺约束
-docs/prompts.md                 五段提示词模板
+docs/prompts.md                 六段提示词模板
 ```
 
 ## 运行
