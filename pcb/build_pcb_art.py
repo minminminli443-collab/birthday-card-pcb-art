@@ -1,6 +1,6 @@
 """PCB 丝印艺术板公共库。
 
-轮廓渲染成位图、导出 PNG / SVG / DXF、底面镜像、装饰图形。
+轮廓渲染成位图、导出 PNG / SVG / DXF / Gerber、底面镜像、装饰图形。
 本模块不含任何素材，图源由调用方提供。
 """
 
@@ -151,7 +151,7 @@ def save_svg(paths, filename, stroke_width=STROKE_MM):
     (ROOT / filename).write_text("\n".join(lines), encoding="utf-8")
 
 
-def save_dxf(paths, filename):
+def save_dxf(paths, filename, layer="SILKSCREEN"):
     out = [
         "0", "SECTION", "2", "HEADER", "9", "$ACADVER", "1", "AC1015",
         "9", "$INSUNITS", "70", "4", "9", "$MEASUREMENT", "70", "1",
@@ -161,7 +161,7 @@ def save_dxf(paths, filename):
         "0", "LTYPE", "2", "CONTINUOUS", "70", "0", "3", "Solid line", "72", "65", "73", "0", "40", "0",
         "0", "ENDTAB",
         "0", "TABLE", "2", "LAYER", "70", "1",
-        "0", "LAYER", "2", "SILKSCREEN", "70", "0", "62", "7", "6", "CONTINUOUS",
+        "0", "LAYER", "2", layer, "70", "0", "62", "7", "6", "CONTINUOUS",
         "0", "ENDTAB",
         "0", "ENDSEC",
         "0", "SECTION", "2", "BLOCKS", "0", "ENDSEC",
@@ -173,7 +173,7 @@ def save_dxf(paths, filename):
                 if contour["depth"] % 2:
                     continue
                 out.extend([
-                    "0", "HATCH", "100", "AcDbEntity", "8", "SILKSCREEN",
+                    "0", "HATCH", "100", "AcDbEntity", "8", layer,
                     "100", "AcDbHatch", "10", "0", "20", "0", "30", "0",
                     "2", "SOLID", "70", "1", "75", "1", "76", "0",
                     "90", "1", "92", "0", "93", str(len(contour["points"])), "72", "0", "73", "1",
@@ -182,7 +182,7 @@ def save_dxf(paths, filename):
                     out.extend(["10", f"{x:.5f}", "20", f"{y:.5f}"])
         elif item.get("filled"):
             out.extend([
-                "0", "HATCH", "100", "AcDbEntity", "8", "SILKSCREEN",
+                "0", "HATCH", "100", "AcDbEntity", "8", layer,
                 "100", "AcDbHatch", "10", "0", "20", "0", "30", "0",
                 "2", "SOLID", "70", "1", "75", "1", "76", "0",
                 "90", "1", "92", "0", "93", str(len(item["points"])), "72", "0", "73", "1",
@@ -191,7 +191,7 @@ def save_dxf(paths, filename):
                 out.extend(["10", f"{x:.5f}", "20", f"{y:.5f}"])
         else:
             out.extend([
-                "0", "LWPOLYLINE", "100", "AcDbEntity", "8", "SILKSCREEN",
+                "0", "LWPOLYLINE", "100", "AcDbEntity", "8", layer,
                 "100", "AcDbPolyline", "90", str(len(item["points"])),
                 "70", "1" if item["closed"] else "0", "43", f'{item["width"]:.3f}',
             ])
@@ -216,3 +216,125 @@ def mirrored(paths):
         else:
             result.append({**item, "points": [(BOARD_MM[0] - x, y) for x, y in item["points"]]})
     return result
+
+
+def board_outline(radius=2.0, width=0.10):
+    """板框：贴板边内缩半个线宽的闭合圆角矩形，供外形切割层使用。"""
+    inset = width / 2
+    return {
+        "points": rounded_rect(
+            inset, inset, BOARD_MM[0] - 2 * inset, BOARD_MM[1] - 2 * inset, radius
+        ),
+        "closed": True,
+        "filled": False,
+        "width": width,
+        "group": "outline",
+    }
+
+
+def _gx(value):
+    return f"{round(value * 1_000_000)}"
+
+
+def _gerber_region(lines, points):
+    if len(points) < 3:
+        return
+    x0, y0 = points[0]
+    lines.append("G36*")
+    lines.append(f"X{_gx(x0)}Y{_gx(y0)}D02*")
+    for x, y in points[1:]:
+        lines.append(f"X{_gx(x)}Y{_gx(y)}D01*")
+    lines.append(f"X{_gx(x0)}Y{_gx(y0)}D01*")
+    lines.append("G37*")
+
+
+def _gerber_header(function):
+    return [
+        "%TF.GenerationSoftware,pcb-art,1.0*%",
+        f"%TF.FileFunction,{function}*%",
+        "%TF.FilePolarity,Positive*%",
+        "%FSLAX46Y46*%",
+        "%MOMM*%",
+        "%LPD*%",
+        "G01*",
+    ]
+
+
+def save_gerber(paths, filename, function):
+    """把轮廓导出成 Gerber RS-274X（毫米、4.6 精度）。
+
+    填充区走 G36/G37 区域：偶数层级先铺黑，奇数层级用 LPC 挖空；
+    装饰线走带圆形孔径的 D01 描边。顺序必须是「实心 → 挖孔 → 描边」。
+    """
+    darks, holes, strokes = [], [], []
+    for item in paths:
+        if "contours" in item:
+            for contour in item["contours"]:
+                (darks if contour["depth"] % 2 == 0 else holes).append(contour["points"])
+        elif item.get("filled"):
+            darks.append(item["points"])
+        else:
+            strokes.append(item)
+
+    body = []
+    for points in darks:
+        _gerber_region(body, points)
+    if holes:
+        body.append("%LPC*%")
+        for points in holes:
+            _gerber_region(body, points)
+        body.append("%LPD*%")
+
+    apertures, codes = [], {}
+    for item in strokes:
+        key = round(item["width"], 4)
+        if key not in codes:
+            code = 10 + len(codes)
+            codes[key] = code
+            apertures.append(f"%ADD{code}C,{key:.4f}*%")
+    for item in strokes:
+        points = item["points"]
+        if len(points) < 2:
+            continue
+        body.append(f"D{codes[round(item['width'], 4)]}*")
+        x0, y0 = points[0]
+        body.append(f"X{_gx(x0)}Y{_gx(y0)}D02*")
+        for x, y in points[1:]:
+            body.append(f"X{_gx(x)}Y{_gx(y)}D01*")
+        if item["closed"]:
+            body.append(f"X{_gx(x0)}Y{_gx(y0)}D01*")
+
+    lines = _gerber_header(function)
+    lines.extend(apertures)
+    lines.extend(body)
+    lines.append("M02*")
+    (ROOT / filename).write_text("\n".join(lines), encoding="utf-8")
+
+
+def save_gerber_profile(filename, radius=2.0, width=0.10):
+    """外形层：一条 0.10 mm 的闭合圆角矩形，工厂按它的中心线切割。"""
+    outline = board_outline(radius, width)
+    points = outline["points"]
+    x0, y0 = points[0]
+    lines = _gerber_header("Profile,NP")
+    lines.append(f"%ADD10C,{width:.6f}*%")
+    lines.append("D10*")
+    lines.append(f"X{_gx(x0)}Y{_gx(y0)}D02*")
+    for x, y in points[1:]:
+        lines.append(f"X{_gx(x)}Y{_gx(y)}D01*")
+    lines.append(f"X{_gx(x0)}Y{_gx(y0)}D01*")
+    lines.append("M02*")
+    (ROOT / filename).write_text("\n".join(lines), encoding="utf-8")
+
+
+def save_gerber_pour(filename, function, inset=0.30, radius=2.0):
+    """整板铜皮。艺术板不看铜，但下单系统认层数，铺满最省事。"""
+    points = rounded_rect(
+        inset, inset, BOARD_MM[0] - 2 * inset, BOARD_MM[1] - 2 * inset, radius
+    )
+    body = []
+    _gerber_region(body, points)
+    lines = _gerber_header(function)
+    lines.extend(body)
+    lines.append("M02*")
+    (ROOT / filename).write_text("\n".join(lines), encoding="utf-8")
