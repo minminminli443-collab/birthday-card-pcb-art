@@ -13,6 +13,17 @@
 
 仓库只含代码和方法文档，不含任何角色线稿与成品图——素材请自备，版权归原作者/版权方。
 
+## 先跑一块现成的板
+
+没有素材也能先看效果：`examples/sample-board/` 是一块 100 × 70 mm 的花枝示例板，图形由脚本画，一条命令出 5 个 Gerber。
+
+```bash
+pip install pillow opencv-python numpy
+cd examples/sample-board && python make_sample.py
+```
+
+正面墨量 4.31%、背面 4.26%（线宽 0.40 mm），外形 100.000 × 70.000 mm。生成的 `gerber/` 打成 zip 就能直接下单，想改成自己的图就替换 `front()` / `back()` 里的路径。
+
 ## 成品规格
 
 | 项目 | 数值 |
@@ -49,6 +60,7 @@ pcb/eda/README.md               用 EDA 官方 CLI 直接写原生工程
 pcb/eda/write_silk_fill.py      线稿 PNG → 丝印填充脚本
 pcb/eda/write_outline_copper.py 板框 + 双面铺铜脚本
 pcb/eda/dump_gerber.js          EDA 侧导出 Gerber
+examples/sample-board/          一块能直接下单的花枝示例板（自绘图形，无素材）
 docs/process.md                 流程与参数
 docs/principle.md               原理与工艺约束
 docs/prompts.md                 六段提示词模板
